@@ -1,0 +1,25 @@
+# Cache e file temporanei di Godot 4
+
+.godot/
+*.tmp
+*.log
+
+# File di editor e sistema
+.swp
+*.swp
+~
+cat << 'EOF' > .gitignore
+# Cache e file temporanei di Godot 4
+
+.godot/
+*.tmp
+*.log
+
+# File di editor e sistema
+.swp
+*.swp
+~
+.DS_Store
+# Export locali
+export_presets.cfg
+build/

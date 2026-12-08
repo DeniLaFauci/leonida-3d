@@ -1,0 +1,10 @@
+config_version=5
+
+[application]
+
+config/name="Leonida 3D"
+run/main_scene="res://scenes/main_leonida.tscn"
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
