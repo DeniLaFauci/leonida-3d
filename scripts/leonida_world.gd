@@ -1,5 +1,7 @@
 extends Node3D
 
+@export var road_length : float = 260.0
+
 var _env : Environment
 var _sky_mat : ProceduralSkyMaterial
 var _sun : DirectionalLight3D
@@ -8,7 +10,7 @@ func _ready() -> void:
 	_setup_environment()
 	_setup_sun()
 	_setup_camera()
-	_setup_reference_ground()
+	add_child(CoastlineBuilder.build(road_length))
 
 func _setup_environment() -> void:
 	var env := Environment.new()
@@ -80,17 +82,3 @@ func _setup_camera() -> void:
 	cam.rotation_degrees = Vector3(-2.0, 12.0, 0.0)
 	add_child(cam)
 
-func _setup_reference_ground() -> void:
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.11, 0.11, 0.14)
-	mat.roughness = 0.35
-	mat.metallic = 0.12
-
-	var plane := PlaneMesh.new()
-	plane.size = Vector2(200.0, 200.0)
-
-	var ground := MeshInstance3D.new()
-	ground.name = "ReferenceGround"
-	ground.mesh = plane
-	ground.material_override = mat
-	add_child(ground)
